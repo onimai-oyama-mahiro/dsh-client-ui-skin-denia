@@ -1,0 +1,31 @@
+{
+  "id": "denia",
+  "name": "达妮娅 · 虚无之泡",
+  "nameEn": "Denia · Void Bubble",
+  "author": "Ewnscat",
+  "tagline": "粉蓝紫渐变发色 · 泡泡与锁链装饰 · 虚质星空背景",
+  "description": "《鸣潮》达妮娅主题皮肤：以粉红、冰蓝、紫色构成虚质少女调色板，用泡泡、锁链、星星坠饰作为装饰母题，为加载、思考和工具运行状态预留动画钩子。亮色模式映射达妮娅默认形态的慵懒校园氛围，暗色模式映射共鸣解放的虚质星空。",
+  "tags": [
+    "anime",
+    "wuthering-waves",
+    "denia",
+    "bubble",
+    "purple",
+    "pink",
+    "void"
+  ],
+  "accent": "#9B6BD8",
+  "bodyAttr": "data-dsh-denia",
+  "package": "@dsh-external/dsh-client-ui-skin-denia",
+  "version": "2.0.0",
+  "settingsSection": "denia",
+  "wiring": {
+    "id": "ui-skin-denia",
+    "bundleWired": false
+  },
+  "preview": {
+    "light": "preview/light.webp",
+    "dark": "preview/dark.webp"
+  },
+  "order": 8
+}
