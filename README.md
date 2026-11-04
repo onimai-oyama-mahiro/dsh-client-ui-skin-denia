@@ -114,6 +114,9 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-2.0.0
   插件的版本声明只作提示；DSH 升级后仍应复核内部类名（`_centerCol`、`_viewArea`、
   `_composerSeat`、`rightbarCol`、`data-chat-flow-kind` 等）。
 - 删除上游的「欢迎页文案注入」与「DevTools 打开时淡出立绘」两项，原因见上表。
+- **不要在桌面端用 Ctrl+R 重载渲染进程**：该构建重载后会丢掉启动载荷，
+  页面只剩皮肤图层、React 树不再挂载（白屏），只能退出重开。更换插件版本后
+  请直接重启 DSH。
 
 ## 版权所有人
 
