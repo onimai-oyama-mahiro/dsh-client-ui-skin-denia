@@ -7,7 +7,7 @@
 # to true freezes dragging even when the in-app "锁定位置" switch is off. The
 # in-app switch stays authoritative for everything else.
 - insert:
-    - id: ui-skin-denia
-      name: '@dsh-external/dsh-client-ui-skin-denia'
+    - id: ui-skin-denia-rewrite
+      name: '@dsh-external/dsh-client-ui-skin-denia-rewrite'
       config:
         lockPet: false

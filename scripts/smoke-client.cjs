@@ -129,7 +129,8 @@ vm.runInContext(source, sandbox);
 
 const spec = sandbox.__spec;
 if (!spec || typeof spec.factory !== "function") throw new Error("module did not register a factory");
-if (spec.id !== "@dsh-external/dsh-client-ui-skin-denia") throw new Error("unexpected id: " + spec.id);
+const expectedId = JSON.parse(fs.readFileSync(process.argv[3] || "package.json", "utf8")).name;
+if (spec.id !== expectedId) throw new Error("unexpected id: " + spec.id + " (expected " + expectedId + ")");
 
 const exportsObject = spec.factory((name) => {
   if (name === "react") return React;
