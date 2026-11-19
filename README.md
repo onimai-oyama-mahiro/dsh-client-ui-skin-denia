@@ -1,6 +1,6 @@
 # dsh-client-ui-skin-denia · 达妮娅 · 虚无之泡
 
-> **v2.1.0 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
+> **v2.1.5 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
 > 图片改为外链资源、设置搬进 DSH 设置页、立绘移到文字之下、桌宠可拖动并锁定。
 >
 > 它可以和上游原版（`ui-skin-denia`）、「设置页版」变体（`ui-skin-denia-settings`）
@@ -86,7 +86,7 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 ```sh
 # 从本目录打包安装（构建产物已随包提供，无构建步骤）
 npm pack
-dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.1.0.tgz
+dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.1.5.tgz
 ```
 
 请用压缩包安装，不要用目录直接 `add`：pnpm 对目录使用 link 语义，
@@ -112,6 +112,26 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewri
 亮色与暗色的立绘、背景图分开记忆。
 
 ## 更新日志
+
+### v2.1.5 — 2026-11-19
+
+- **宽表格恢复可横向滚动**：v2.1.4 把溢出裁掉会让最后一列看不见。现在框内仍可左右滚动，但 `padding-bottom` 与 `overflow` 都被钉死，悬停不再改变盒子尺寸，所以既不会跳也不会被裁。
+
+### v2.1.4 — 2026-11-19
+
+- **修掉消息框内表格的悬停跳动**：DSH 自己会在 `@media (hover:hover)` 里把宽表格容器从 `overflow-x:hidden + padding-bottom:滚动条宽度` 切换成 `overflow-x:scroll + padding-bottom:0`，鼠标移进去盒子尺寸就变一次，于是表格上下跳、边界处还会来回抖。现在框内把这两个状态钉死（不滚动、不留条），行高不再变化。
+
+### v2.1.3 — 2026-11-17
+
+- **去掉宽表格的内层横向滚动**：v2.1.2 给框内表格加了 `overflow-x:auto`，它同时变成了纵向滚动容器，横向滚动条会随悬停改变高度、位置上下跳。现在改为表格占满框宽、单元格自动换行，不再有内层滚动条。
+
+### v2.1.2 — 2026-11-17
+
+- **修复消息文本框里的宽表格被裁切**：DSH 用负外边距把宽表格撑到内容列两侧的留白，进了框之后右侧会被框线切掉。现在框内的宽表格改为占满框宽并横向滚动。
+
+### v2.1.1 — 2026-11-17
+
+- **移除「对话宽度」设置**：这条 `max-width` 覆盖会和 DSH 自带的会话宽度调节打架，还会让右侧导航条随数值左移、低于 965px 直接消失。现在完全交给 DSH 自己的宽度调节，皮肤不再干预内容列宽度。
 
 ### v2.1.0 — 2026-11-10
 
