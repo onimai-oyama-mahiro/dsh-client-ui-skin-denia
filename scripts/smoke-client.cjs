@@ -71,6 +71,8 @@ const documentStub = {
   documentElement: { style: styleStub() },
   title: "",
   createElement: elementStub,
+  addEventListener() {},
+  removeEventListener() {},
   querySelector() {
     return null;
   },
