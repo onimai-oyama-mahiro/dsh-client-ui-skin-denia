@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Build output
+*.tgz
+
 # Dev scripts
 embed*.py
 diag.js

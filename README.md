@@ -1,6 +1,6 @@
 # dsh-client-ui-skin-denia · 达妮娅 · 虚无之泡
 
-> **v2.1.5 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
+> **v2.2.0 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
 > 图片改为外链资源、设置搬进 DSH 设置页、立绘移到文字之下、桌宠可拖动并锁定。
 >
 > 它可以和上游原版（`ui-skin-denia`）、「设置页版」变体（`ui-skin-denia-settings`）
@@ -20,9 +20,11 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 
 - **双形态切换**：布景之形（亮色）/ 幻灭之形（暗色），含形态切换动画
 - **左右全身立绘** + Q版动态 GIF 桌宠
-- **玻璃卡片层级**：背景图 → 立绘 → 磨砂遮罩 → 应用内容，四层分离
+- **分层舞台**：壁纸 → 渐变遮罩 → 背面泡泡 → 左右立绘（都在应用内容之下），另有前景泡泡浮在内容之上
 - **泡泡粒子场**：前后两层虹彩气泡，纯 CSS 动画
-- **锁链边框**：跟随侧栏宽度
+- **新会话欢迎文案**：达妮娅 / 虚质科学课 · 星炬学院 /「……你来了啊。要聊什么？」；跟随 hero 区域插入与移除，位置按 hero 元素实时计算
+- **消息文本框**：开启后按 Turn 分组，一个回复一个框，思考过程单独成框
+- **锁链边框**：跟随侧栏宽度与分隔条拖动
 - **渐变文字**：工作区 / 会话标题
 - **装饰条 + 四角星**：侧边栏彩虹装饰
 - **深色 / 浅色按钮文字替换**：布景之形 / 幻灭之形
@@ -34,7 +36,7 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 右下角的 🎨 调色板面板已移除，全部设置改为一个设置页：
 **设置 → 达妮娅主题**（客户端注册在 `settings.section` 槽位）。
 所有改动即时生效，并保存到当前 profile 的
-`data/dsh-client-ui-skin-denia/palette-settings.json`。
+`data/dsh-client-ui-skin-denia-rewrite/palette-settings.json`。
 
 ### 2. 桌宠可拖动 + 位置锁定
 
@@ -47,8 +49,8 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 
 ```yaml
 - insert:
-    - id: ui-skin-denia
-      name: '@dsh-external/dsh-client-ui-skin-denia'
+    - id: ui-skin-denia-rewrite
+      name: '@dsh-external/dsh-client-ui-skin-denia-rewrite'
       config:
         lockPet: true
 ```
@@ -61,20 +63,20 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 | 层 | 内容 | z-index |
 |---|---|---|
 | 页面底色 | `body` 背景色 | — |
-| 舞台 | 背景图 + 背面泡泡 + 左右立绘 | `-2` |
-| 遮罩 | 磨砂渐变（原 `[id=root]` 的玻璃底） | `-1` |
+| 舞台 | 壁纸 + 渐变遮罩（stage-tint）+ 背面泡泡 + 左右立绘 | `-2` |
 | 应用 | `#root` 及其全部内容 | 自动 |
+| 前景泡泡 | 漂浮在应用内容之上，`pointer-events:none` | `4` |
 
-立绘因此永远在文字下面，也不会因为抬升 `#root` 而把 `body` 下的弹层压住。
+壁纸的模糊由 CSS `filter` 直接做在图片上（0–12px 可调），立绘保持清晰。立绘与背面泡泡都在 `#root` 之下，因此不会压住正文或 `body` 下的弹层。
 
 ### 4. 性能与实现方式
 
 | 上游做法 | 本 fork |
 |---|---|
-| 8 张图片以 base64 内联在 `client.js`（约 2.4 MB） | 图片作为 `assets/*.webp`、`*.gif` 由宿主路由提供（`/api/dsh-denia/assets/…`，ETag + 304），`client.js` 约 60 KB |
+| 8 张图片以 base64 内联在 `client.js`（约 2.4 MB） | 图片作为 `assets/*.webp`、`*.gif` 由宿主路由提供（`/api/dsh-denia-rewrite/assets/…`，ETag + 304），`client.js` 约 75 KB |
 | 每次 DOM 变动全文档扫描按钮、会话行、工作区树并打标记 | 会话行改用 `[role='treeitem'][aria-selected]` 等属性选择器；只有「消息文本框」开启时才扫描会话视图，且每个动画帧最多一次 |
 | 500 ms 定时轮询判断 DevTools / 右侧栏 | 删除轮询。右侧栏用 `ResizeObserver` 观察列宽；DevTools 检测移除（纯调试便利功能） |
-| 欢迎页文案 DOM 注入 + 定时重试 | 移除（直接写 React 管理的节点不可靠，且需要重试链） |
+| 欢迎页文案 DOM 注入 + 定时重试 | 改为独立图层 `data-skin-chrome="hero-welcome"`：跟随 `[data-phase='hero']` 插入/移除，位置由 hero 元素的 rect 计算，无轮询 |
 | 调色板面板每次重建全部控件 | 设置页由 React 管理，状态走一个订阅式 store |
 | 泡泡数量变化时重建节点 | 固定 40 个节点，用 `hidden` 显示前 N 个 |
 
@@ -86,13 +88,13 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 ```sh
 # 从本目录打包安装（构建产物已随包提供，无构建步骤）
 npm pack
-dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.1.5.tgz
+dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.2.0.tgz
 ```
 
 请用压缩包安装，不要用目录直接 `add`：pnpm 对目录使用 link 语义，
 之后 `remove` 会连带清空被链接的目录。
 
-安装或替换后需**重启 DSH**（宿主侧新增了图片路由与设置字段白名单），刷新页面即可。
+安装或替换后需**重启 DSH**（宿主侧路由与设置字段白名单）；只改客户端样式时可以用 Ctrl+R 重载渲染进程。
 
 ## 设置项
 
@@ -100,18 +102,24 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewri
 |---|---|---|
 | 当前形态 | 左立绘 / 右立绘 / Q版桌宠 | 开 |
 | 当前形态 | 背景图上传 / 清除 | PNG·JPEG·WebP·GIF（自动裁剪 + 压缩到 1920px，JPEG 0.85） |
-| 布局 | 对话宽度 | 500–1000px（780） |
 | 布局 | 立绘高度 | 30–80vh（55） |
 | 布局 | 立绘水平偏移 | −50–50px（0） |
 | 布局 | 背景不透明度 | 20–100%（100） |
+| 布局 | 背景模糊 | 0–12px（4） |
 | 效果 | 泡泡粒子场 / 数量 / 速度 | 开；5–40（20）；30–200%（100） |
 | 效果 | 锁链边框 / 装饰条 | 开 / 开 |
-| 消息 | 消息文本框 / 不透明度 / 文字配色 | 关；20–100%（68）；关 |
+| 消息 | 消息文本框 / 文本框不透明度 / 文字配色 | 关；20–100%（68）；关 |
 | 桌宠 | 显示 / 大小 / 锁定位置 / 重置位置 | 开；60–240px（110）；关 |
 
 亮色与暗色的立绘、背景图分开记忆。
 
 ## 更新日志
+
+### v2.2.0 — 2026-12-14
+
+- **适配 DSH 0.3.0-rc.1**：`package.json` 改用 `engines.dsh: ^0.3.0-rc.1` 声明兼容范围，移除已不参与校验的 `dsh.client.version`；槽位注册与 CSS/DOM 选择器在当前版本逐项核对。
+- **修复侧边栏滚动条与滚动手感**：DSH 0.3.0 把侧栏滚轮拆分给「外层滚动区（隐藏滚动条、JS 逐次设 scrollTop，呈阶梯式）」与「工作区列表（原生滚动、到底后才显示滚动条）」。主题现在把剩余高度交给工作区列表并让它独占滚动，列表从顶部起就是原生平滑滚动并显示滚动条。
+- **README 与现状同步**：删除已经不存在的「对话宽度」设置；补上欢迎文案现用实现、`背景模糊` 设置项、`engines.dsh` 与 0.3.0 路由/存储路径；移除已修复的 Ctrl+R 白屏警告与过时的「欢迎页注入已删除」说明。
 
 ### v2.1.5 — 2026-11-19
 
@@ -150,13 +158,14 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewri
 
 - 桌面端右上角系统按钮区（最小化/关闭）的底色由官方启动参数写死，
   DOM、主进程 API、theme-color 三种方式都改不动；装饰条停靠在它左缘。
-- `dsh.client.version` 声明为 `0.1.0-rc.6 - 0.2.2-alpha.2`，但 DSH 对第三方客户端
-  插件的版本声明只作提示；DSH 升级后仍应复核内部类名（`_centerCol`、`_viewArea`、
-  `_composerSeat`、`rightbarCol`、`data-chat-flow-kind` 等）。
-- 删除上游的「欢迎页文案注入」与「DevTools 打开时淡出立绘」两项，原因见上表。
-- **不要在桌面端用 Ctrl+R 重载渲染进程**：该构建重载后会丢掉启动载荷，
-  页面只剩皮肤图层、React 树不再挂载（白屏），只能退出重开。更换插件版本后
-  请直接重启 DSH。
+- `engines.dsh` 声明为 `^0.3.0-rc.1`（兼容 0.3.0-rc.1 及后续 0.3.x）；DSH
+  升级到 0.4 或更高的新系列后仍应复核内部类名与 DOM 属性（`_centerCol`、
+  `_viewArea`、`_composerSeat`、`rightbarCol`、`data-chat-flow-kind`、
+  `data-sidebar-list-area` 等）。
+- 删除上游的「DevTools 打开时淡出立绘」；「欢迎页文案注入」已改为独立图层
+  实现（见上表），不再往 React 管理的节点里写文字。
+- 旧版 DSH 在桌面端用 Ctrl+R 重载渲染进程会丢掉启动载荷导致白屏；该问题已修复，
+  现在可用 Ctrl+R 重载客户端。更换插件版本后若宿主代码也变了，仍请重启 DSH。
 
 ## 版权所有人
 
