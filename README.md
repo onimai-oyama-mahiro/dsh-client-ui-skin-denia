@@ -1,6 +1,6 @@
 # dsh-client-ui-skin-denia · 达妮娅 · 虚无之泡
 
-> **v2.2.0 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
+> **v2.3.0 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
 > 图片改为外链资源、设置搬进 DSH 设置页、立绘移到文字之下、桌宠可拖动并锁定。
 >
 > 它可以和上游原版（`ui-skin-denia`）、「设置页版」变体（`ui-skin-denia-settings`）
@@ -88,7 +88,7 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 ```sh
 # 从本目录打包安装（构建产物已随包提供，无构建步骤）
 npm pack
-dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.2.0.tgz
+dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.3.0.tgz
 ```
 
 请用压缩包安装，不要用目录直接 `add`：pnpm 对目录使用 link 语义，
@@ -114,6 +114,11 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewri
 亮色与暗色的立绘、背景图分开记忆。
 
 ## 更新日志
+
+### v2.3.0 — 2026-12-24
+
+- **适配 DSH 0.4.0-alpha.1**：核对了 0.4.0-alpha.1 的升级项；主题使用的 DOM/CSS 契约（`_centerCol`、`_viewArea`、`_composerSeat`、`rightbarCol`、`data-phase`、`data-chat-flow-kind`、`data-turn-process-member`、`data-actions-reveal`，以及侧栏的 `data-sidebar-scrollport` / `data-sidebar-list-area` / `data-sidebar-workspace-header`）和 `shell.overlay`、`settings.section` 槽位在 0.4.0-alpha.1 中仍然存在。0.4 的升级项（workspace 环境模型与存储 v3、Cordis 变更、auxiliary-model、pi-ai 模型目录等）不涉及本主题使用的接口，DOM 逻辑无需修改。
+- **放宽版本限制**：从 `package.json` 移除 `engines.dsh` 与不再需要的 `peerDependencies`，插件不再声明 DSH/Cordis 版本门槛，任何 DSH 版本都可以尝试加载（这是用户要求的宽松策略；未来 DSH 改动内部 DOM/类名时仍需复核）。
 
 ### v2.2.0 — 2026-12-14
 
@@ -158,10 +163,9 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewri
 
 - 桌面端右上角系统按钮区（最小化/关闭）的底色由官方启动参数写死，
   DOM、主进程 API、theme-color 三种方式都改不动；装饰条停靠在它左缘。
-- `engines.dsh` 声明为 `^0.3.0-rc.1`（兼容 0.3.0-rc.1 及后续 0.3.x）；DSH
-  升级到 0.4 或更高的新系列后仍应复核内部类名与 DOM 属性（`_centerCol`、
-  `_viewArea`、`_composerSeat`、`rightbarCol`、`data-chat-flow-kind`、
-  `data-sidebar-list-area` 等）。
+- 不声明 `engines.dsh`，因此任意 DSH 版本都会加载本插件；主题依赖的内部 DOM/类名
+  仍可能随 DSH 更新变化（`_centerCol`、`_viewArea`、`_composerSeat`、`rightbarCol`、
+  `data-chat-flow-kind`、`data-sidebar-list-area` 等），升级 DSH 后如需稳定使用仍应复核。
 - 删除上游的「DevTools 打开时淡出立绘」；「欢迎页文案注入」已改为独立图层
   实现（见上表），不再往 React 管理的节点里写文字。
 - 旧版 DSH 在桌面端用 Ctrl+R 重载渲染进程会丢掉启动载荷导致白屏；该问题已修复，
