@@ -1,6 +1,6 @@
 # dsh-client-ui-skin-denia · 达妮娅 · 虚无之泡
 
-> **v2.3.0 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
+> **v2.3.1 · 插件 id `ui-skin-denia-rewrite`**，是上游 v1.0.0 的重写分支：
 > 图片改为外链资源、设置搬进 DSH 设置页、立绘移到文字之下、桌宠可拖动并锁定。
 >
 > 它可以和上游原版（`ui-skin-denia`）、「设置页版」变体（`ui-skin-denia-settings`）
@@ -88,7 +88,7 @@ DeepSeek Harness Web GUI 的鸣潮达妮娅主题皮肤。上游：
 ```sh
 # 从本目录打包安装（构建产物已随包提供，无构建步骤）
 npm pack
-dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.3.0.tgz
+dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewrite-2.3.1.tgz
 ```
 
 请用压缩包安装，不要用目录直接 `add`：pnpm 对目录使用 link 语义，
@@ -114,6 +114,10 @@ dsh plugin --profile <profile> add ./dsh-external-dsh-client-ui-skin-denia-rewri
 亮色与暗色的立绘、背景图分开记忆。
 
 ## 更新日志
+
+### v2.3.1 — 2026-12-26
+
+- **修复选中的会话标题在悬停时消失**：选中的树行标题会应用主题的渐变文字（`background-clip:text` + 透明文字色）；DSH 的 `MarqueeText` 在 hover 时把标题内部的文字 span 切成 `inline-block` 并做平移动画，导致父 span 的渐变裁剪不再覆盖被独立成层的文字，标题变成透明不可见。现在把渐变文字规则同时应用到内部 `travel` 文本 span，滚动时渐变跟随文字，标题不再消失。
 
 ### v2.3.0 — 2026-12-24
 

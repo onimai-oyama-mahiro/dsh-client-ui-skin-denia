@@ -17,7 +17,7 @@
   "accent": "#9B6BD8",
   "bodyAttr": "data-dsh-denia",
   "package": "@dsh-external/dsh-client-ui-skin-denia-rewrite",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "settingsSection": "denia",
   "wiring": {
     "id": "ui-skin-denia-rewrite",
